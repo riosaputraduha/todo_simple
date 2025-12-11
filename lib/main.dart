@@ -10,12 +10,21 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final baseTheme = ThemeData(
+      useMaterial3: true,
+      colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
+    );
+
     return MaterialApp(
       title: 'Pengingat Tugas Kuliah',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
-        useMaterial3: true,
+      theme: baseTheme.copyWith(
+        scaffoldBackgroundColor: Colors.grey.shade50,
+        cardTheme: const CardThemeData(margin: EdgeInsets.zero),
+        appBarTheme: baseTheme.appBarTheme.copyWith(
+          elevation: 0,
+          centerTitle: false,
+        ),
       ),
       home: const HomePage(),
     );

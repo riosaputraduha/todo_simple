@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/task.dart';
 import '../services/task_api_service.dart';
+import '../widgets/stat_card.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -55,7 +56,7 @@ class _DashboardPageState extends State<DashboardPage> {
           ),
         ],
       ),
-      body: _isLoading
+      body: _isLoading && _tasks.isEmpty
           ? const Center(child: CircularProgressIndicator())
           : _error != null
           ? Center(
@@ -81,7 +82,30 @@ class _DashboardPageState extends State<DashboardPage> {
               child: ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
-                  _SummaryCards(total: total, pending: pending, done: done),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: StatCard(
+                          title: 'Total',
+                          value: total.toString(),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: StatCard(
+                          title: 'Belum',
+                          value: pending.toString(),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: StatCard(
+                          title: 'Selesai',
+                          value: done.toString(),
+                        ),
+                      ),
+                    ],
+                  ),
                   const SizedBox(height: 16),
                   _ProgressCard(total: total, done: done),
                   const SizedBox(height: 16),
@@ -89,63 +113,6 @@ class _DashboardPageState extends State<DashboardPage> {
                 ],
               ),
             ),
-    );
-  }
-}
-
-class _SummaryCards extends StatelessWidget {
-  final int total;
-  final int pending;
-  final int done;
-
-  const _SummaryCards({
-    required this.total,
-    required this.pending,
-    required this.done,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(
-          child: _SmallStatCard(title: 'Total', value: total),
-        ),
-        const SizedBox(width: 8),
-        Expanded(
-          child: _SmallStatCard(title: 'Belum', value: pending),
-        ),
-        const SizedBox(width: 8),
-        Expanded(
-          child: _SmallStatCard(title: 'Selesai', value: done),
-        ),
-      ],
-    );
-  }
-}
-
-class _SmallStatCard extends StatelessWidget {
-  final String title;
-  final int value;
-
-  const _SmallStatCard({required this.title, required this.value});
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 12),
-        child: Column(
-          children: [
-            Text(title),
-            const SizedBox(height: 6),
-            Text(
-              value.toString(),
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-          ],
-        ),
-      ),
     );
   }
 }
@@ -166,7 +133,7 @@ class _ProgressCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Progress Penyelesaian'),
+            const Text('Progress penyelesaian'),
             const SizedBox(height: 12),
             LinearProgressIndicator(value: progress),
             const SizedBox(height: 8),
@@ -185,7 +152,6 @@ class _NearestTasksCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Karena deadline masih String, kita tampilkan 3 tugas belum selesai saja
     final upcoming = tasks.where((t) => !t.isDone).take(3).toList();
 
     return Card(
@@ -194,7 +160,7 @@ class _NearestTasksCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Tugas Belum Selesai (Ringkas)'),
+            const Text('Tugas belum selesai'),
             const SizedBox(height: 8),
             if (upcoming.isEmpty)
               const Text('Tidak ada tugas yang belum selesai.'),

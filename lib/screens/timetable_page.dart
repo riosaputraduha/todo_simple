@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/schedule_item.dart';
 import '../services/timetable_api_service.dart';
+import '../widgets/schedule_tile.dart';
 
 class TimetablePage extends StatefulWidget {
   const TimetablePage({super.key});
@@ -87,7 +88,7 @@ class _TimetablePageState extends State<TimetablePage> {
                 child: Column(
                   children: [
                     DropdownButtonFormField<String>(
-                      value: selectedDay,
+                      initialValue: selectedDay,
                       items: _days
                           .map(
                             (d) => DropdownMenuItem(value: d, child: Text(d)),
@@ -312,29 +313,34 @@ class _TimetablePageState extends State<TimetablePage> {
                 const SizedBox(height: 8),
                 if (items.isEmpty) const Text('Belum ada jadwal.'),
                 for (final s in items)
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.class_outlined),
-                    title: Text(s.course),
-                    subtitle: Text(
-                      '${s.start} - ${s.end}'
-                      '${s.room.isNotEmpty ? " • ${s.room}" : ""}',
-                    ),
-                    trailing: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        IconButton(
-                          tooltip: 'Edit',
-                          icon: const Icon(Icons.edit),
-                          onPressed: () => _showAddEditDialog(existing: s),
-                        ),
-                        IconButton(
-                          tooltip: 'Hapus',
-                          icon: const Icon(Icons.delete),
-                          onPressed: () => _confirmDelete(s),
-                        ),
-                      ],
-                    ),
+                  // ListTile(
+                  //   contentPadding: EdgeInsets.zero,
+                  //   leading: const Icon(Icons.class_outlined),
+                  //   title: Text(s.course),
+                  //   subtitle: Text(
+                  //     '${s.start} - ${s.end}'
+                  //     '${s.room.isNotEmpty ? " • ${s.room}" : ""}',
+                  //   ),
+                  //   trailing: Row(
+                  //     mainAxisSize: MainAxisSize.min,
+                  //     children: [
+                  //       IconButton(
+                  //         tooltip: 'Edit',
+                  //         icon: const Icon(Icons.edit),
+                  //         onPressed: () => _showAddEditDialog(existing: s),
+                  //       ),
+                  //       IconButton(
+                  //         tooltip: 'Hapus',
+                  //         icon: const Icon(Icons.delete),
+                  //         onPressed: () => _confirmDelete(s),
+                  //       ),
+                  //     ],
+                  //   ),
+                  // ),
+                  ScheduleTile(
+                    item: s,
+                    onEdit: () => _showAddEditDialog(existing: s),
+                    onDelete: () => _confirmDelete(s),
                   ),
               ],
             ),

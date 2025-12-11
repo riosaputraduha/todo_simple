@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/task.dart';
 import '../services/task_api_service.dart';
+import '../widgets/task_tile.dart';
 
 class TaskListPage extends StatefulWidget {
   const TaskListPage({super.key});
@@ -98,6 +99,11 @@ class _TaskListPageState extends State<TaskListPage> {
                 final deadline = deadlineController.text.trim();
 
                 if (course.isEmpty || title.isEmpty || deadline.isEmpty) {
+                  ScaffoldMessenger.of(dialogContext).showSnackBar(
+                    const SnackBar(
+                      content: Text('Lengkapi semua field terlebih dahulu.'),
+                    ),
+                  );
                   return;
                 }
 
@@ -261,26 +267,32 @@ class _TaskListPageState extends State<TaskListPage> {
       itemBuilder: (context, index) {
         final task = filtered[index];
 
-        return Card(
-          child: ListTile(
-            leading: Icon(
-              task.isDone ? Icons.check_circle : Icons.radio_button_unchecked,
-            ),
-            title: Text(
-              task.title,
-              style: TextStyle(
-                decoration: task.isDone
-                    ? TextDecoration.lineThrough
-                    : TextDecoration.none,
-              ),
-            ),
-            subtitle: Text('${task.course} • Deadline: ${task.deadline}'),
-            trailing: IconButton(
-              icon: const Icon(Icons.delete),
-              onPressed: () => _deleteTask(task),
-            ),
-            onTap: () => _toggleTaskStatus(task),
-          ),
+        // return Card(
+        //   child: ListTile(
+        //     leading: Icon(
+        //       task.isDone ? Icons.check_circle : Icons.radio_button_unchecked,
+        //     ),
+        //     title: Text(
+        //       task.title,
+        //       style: TextStyle(
+        //         decoration: task.isDone
+        //             ? TextDecoration.lineThrough
+        //             : TextDecoration.none,
+        //       ),
+        //     ),
+        //     subtitle: Text('${task.course} • Deadline: ${task.deadline}'),
+        //     trailing: IconButton(
+        //       icon: const Icon(Icons.delete),
+        //       onPressed: () => _deleteTask(task),
+        //     ),
+        //     onTap: () => _toggleTaskStatus(task),
+        //   ),
+        // );
+
+        return TaskTile(
+          task: task,
+          onToggle: () => _toggleTaskStatus(task),
+          onDelete: () => _deleteTask(task),
         );
       },
     );
