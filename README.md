@@ -277,12 +277,9 @@ flutter run -d chrome --release
 
 ## Screenshots
 
-
-```markdown
 ![Dashboard](screenshots/dashboard.png)
 ![Tasks](screenshots/tasks.png)
 ![Timetable](screenshots/timetable.png)
-```
 
 
 ---
